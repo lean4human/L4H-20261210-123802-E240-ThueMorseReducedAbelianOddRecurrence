@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123802-E240-ThueMorseReducedAbelianOddRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the recurrence $\\rho_t^{\\mathrm{ab,red}}(2n+1)=\\rho_t^{\\mathrm{ab,red}}(n+1)$ hold for every integer $n\\ge 0$?",
+          "title": "Campbell–Currie–Rampersad conjecture on odd-length reduced abelian complexity of the Thue–Morse word",
+          "value": "The recurrence would reduce every odd-length case above length one to a strictly smaller length. This is the odd-index step toward the full recursion asked for in §3."
+        },
+        "zh": {
+          "statement": "是否对每个非负整数 $n$ 都有 $\\rho_t^{\\mathrm{ab,red}}(2n+1)=\\rho_t^{\\mathrm{ab,red}}(n+1)$？",
+          "title": "Campbell–Currie–Rampersad 关于 Thue–Morse 词奇数长度约化阿贝尔复杂度的猜想",
+          "value": "若递推式成立，每个大于一的奇数长度上的值都可归结为更短长度上的值。这给出了第 3 节所求完整递推中的奇数指标步骤。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John M. Campbell",
+          "James Currie",
+          "Narad Rampersad"
+        ],
+        "locator": "arXiv:2509.16034v1, §3 (Conclusion), first sentence and its unnumbered displayed equality, printed p. 15 and PDF p. 15.",
+        "path": "README.md",
+        "prior_credit": "Campbell, Currie and Rampersad proposed the equality in §3 of their preprint. TrureTuring contributors proved the full equality in Lean in D5.S1.Words.Complexity.reducedAbelianComplexity_odd at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "cd3749c4882c59e099aca512f1d4f55ced910f46",
+        "sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a"
+      },
+      "state": "preparing",
+      "target_digest": "6f438e383cf04a50ff46892a555070542a946d5e20cd7851bac0a98c158ca1ed"
+    }
+  }
 }
