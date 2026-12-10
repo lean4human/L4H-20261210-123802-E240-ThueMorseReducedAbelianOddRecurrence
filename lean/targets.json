@@ -24,6 +24,30 @@
           "value": "若递推式成立，每个大于一的奇数长度上的值都可归结为更短长度上的值。这给出了第 3 节所求完整递推中的奇数指标步骤。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper includes zero as a recurrence parameter, so the target includes the identical length-one counts at n = 0. Position zero corresponds to position one in the preprint.",
+        "correspondence": {
+          "conclusion": "The positive proposition is the exact unnumbered equality between complexity at 2n + 1 and at n + 1, in the order used by the authors.",
+          "correspondence": "Shifting each starting index by one matches the factor sets. The multiplicity pair identifies precisely the rearrangement class of each reduced word, and the finite product grid contains every realized pair. The cardinalities thus encode the source counts.",
+          "definitions": "Equations (4) and (5) of §1 specify rearrangement equivalence after maximal-run reduction and binary digit parity at the one-based index minus one. The frozen target uses the same word with zero-based indexing and represents rearrangement by a zero-and-one count pair.",
+          "hypotheses": "The word is fixed and n ranges over the nonnegative integers. Both factor lengths are positive, and each class count ranges over all starting positions.",
+          "reviewer": "site-review-6EYFMnM8pFBXnixtEmFvfyfAbeBTNhoAE2aGUXQvMk0",
+          "scope": "This target is the odd-length equality in the opening clause of §3. Full recursion, the nonzero sign, recurrence for multiples of four, equation (11), and non-k-automaticity are separate questions.",
+          "source_statement": "The first sentence of §3, p. 15 of arXiv:2509.16034v1 tentatively states that the reduced abelian complexity of the Thue–Morse word at length 2n + 1 equals that at n + 1 for nonnegative integers n."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own word, factors, reduction and class counts. The prior Lean answer is separately credited to the pinned TrureTuring declaration.",
+        "domains": "The recurrence parameter and each zero-based start range over Nat. The letters are binary, factors are finite contiguous lists, and the target uses positive factor lengths.",
+        "evidence": {
+          "audit_sha256": "33ae47f80b269dc84264d0f4a442c8f1e9790bedbe4eb70483c73d5ad8ef34fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16de8a5adbbcec01c56454e33c6cd43903e213625b137b4e76901a5cdb2966a4"
+        },
+        "nonvacuity": "The factor at start zero exists at both lengths for every n. Its multiplicity pair is in the finite grid, and for n greater than zero the equality relates different lengths.",
+        "preparer": "site-publication-cd3749c4882c59e099aca512f1d4f55ced910f46",
+        "reviewer": "site-review-6EYFMnM8pFBXnixtEmFvfyfAbeBTNhoAE2aGUXQvMk0",
+        "source_sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a",
+        "target_digest": "6f438e383cf04a50ff46892a555070542a946d5e20cd7851bac0a98c158ca1ed"
+      },
       "source": {
         "authors": [
           "John M. Campbell",
@@ -36,7 +60,7 @@
         "revision": "cd3749c4882c59e099aca512f1d4f55ced910f46",
         "sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f438e383cf04a50ff46892a555070542a946d5e20cd7851bac0a98c158ca1ed"
     }
   }
