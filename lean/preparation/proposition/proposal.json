@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(t_i)_{i\\ge 0}$ be the binary Thue–Morse word, indexed from zero, with $t_i$ equal to the parity of the number of ones in the binary expansion of $i$.",
+      "id": "thue-morse-word",
+      "lean_fragment": "def ThueMorseOddRecurrence.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive length $m$, consider all contiguous factors $t_i t_{i+1}\\cdots t_{i+m-1}$ with $i\\ge 0$.",
+      "id": "contiguous-factors",
+      "lean_fragment": "def ThueMorseOddRecurrence.factor (length start : Nat) : List Bool :=\n  (List.range length).map (fun i => ThueMorseOddRecurrence.letter (start + i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reduce a factor by replacing each maximal run of identical letters with one copy of that letter.",
+      "id": "run-reduction",
+      "lean_fragment": "def ThueMorseOddRecurrence.reduce (word : List Bool) : List Bool :=\n  word.destutter (fun a b => a ≠ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reduced abelian complexity $\\rho_t^{\\mathrm{ab,red}}(m)$ counts the equivalence classes of the length-$m$ factors. Two factors are equivalent if their reduced words have the same number of zeros and the same number of ones.",
+      "id": "reduced-abelian-classes",
+      "lean_fragment": "def ThueMorseOddRecurrence.reducedParikh (length start : Nat) : Nat × Nat :=\n  let reduced := ThueMorseOddRecurrence.reduce (ThueMorseOddRecurrence.factor length start)\n  (reduced.count false, reduced.count true)\n\n/-- Each coordinate is at most the factor length. The start ranges over all naturals. -/\nnoncomputable def ThueMorseOddRecurrence.parikhClasses (length : Nat) : Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun counts => ∃ start, ThueMorseOddRecurrence.reducedParikh length start = counts\n\nnoncomputable def ThueMorseOddRecurrence.complexity (length : Nat) : Nat :=\n  (ThueMorseOddRecurrence.parikhClasses length).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the recurrence $\\rho_t^{\\mathrm{ab,red}}(2n+1)=\\rho_t^{\\mathrm{ab,red}}(n+1)$ hold for every integer $n\\ge 0$?",
+      "id": "odd-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    ThueMorseOddRecurrence.complexity (2 * n + 1) = ThueMorseOddRecurrence.complexity (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd3749c4882c59e099aca512f1d4f55ced910f46",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the equality for every natural index. It counts the realized zero and one multiplicity pairs after run reduction over every starting position of the word.",
+      "credit": "John M. Campbell, James Currie and Narad Rampersad propose the equality in §3 of the 19 September 2025 arXiv preprint. TrureTuring contributors later formalized its proof in reducedAbelianComplexity_odd at the pinned revision.",
+      "motivation": "The odd recurrence would reduce each odd length above one to a smaller length. It is one step toward the full recursion for the reduced abelian complexity of the Thue–Morse word.",
+      "statement": "Does the recurrence $\\rho_t^{\\mathrm{ab,red}}(2n+1)=\\rho_t^{\\mathrm{ab,red}}(n+1)$ hold for every integer $n\\ge 0$?",
+      "title": "Campbell–Currie–Rampersad conjecture on odd-length reduced abelian complexity of the Thue–Morse word"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对每个自然数断言该等式，在词的所有起点上取因子并约化游程，再计数约化词中零和一的个数所形成的不同有序对。",
+      "credit": "John M. Campbell、James Currie 和 Narad Rampersad 在 2025 年 9 月 19 日的 arXiv 预印本第 3 节提出该等式。TrureTuring 贡献者随后在固定提交的 reducedAbelianComplexity_odd 中给出 Lean 证明。",
+      "motivation": "奇数递推将每个大于一的奇数长度归约为更短的长度，是求 Thue–Morse 词约化阿贝尔复杂度完整递推的一步。",
+      "statement": "是否对每个非负整数 $n$ 都有 $\\rho_t^{\\mathrm{ab,red}}(2n+1)=\\rho_t^{\\mathrm{ab,red}}(n+1)$？",
+      "title": "Campbell–Currie–Rampersad 关于 Thue–Morse 词奇数长度约化阿贝尔复杂度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123802-E240-ThueMorseReducedAbelianOddRecurrence",
+  "review_scope": {
+    "boundary_cases": "The paper includes zero as a recurrence parameter, so the target includes the identical length-one counts at n = 0. Position zero corresponds to position one in the preprint.",
+    "correspondence": {
+      "conclusion": "The positive proposition is the exact unnumbered equality between complexity at 2n + 1 and at n + 1, in the order used by the authors.",
+      "correspondence": "Shifting each starting index by one matches the factor sets. The multiplicity pair identifies precisely the rearrangement class of each reduced word, and the finite product grid contains every realized pair. The cardinalities thus encode the source counts.",
+      "definitions": "Equations (4) and (5) of §1 specify rearrangement equivalence after maximal-run reduction and binary digit parity at the one-based index minus one. The frozen target uses the same word with zero-based indexing and represents rearrangement by a zero-and-one count pair.",
+      "hypotheses": "The word is fixed and n ranges over the nonnegative integers. Both factor lengths are positive, and each class count ranges over all starting positions.",
+      "reviewer": "site-review-6EYFMnM8pFBXnixtEmFvfyfAbeBTNhoAE2aGUXQvMk0",
+      "scope": "This target is the odd-length equality in the opening clause of §3. Full recursion, the nonzero sign, recurrence for multiples of four, equation (11), and non-k-automaticity are separate questions.",
+      "source_statement": "The first sentence of §3, p. 15 of arXiv:2509.16034v1 tentatively states that the reduced abelian complexity of the Thue–Morse word at length 2n + 1 equals that at n + 1 for nonnegative integers n."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own word, factors, reduction and class counts. The prior Lean answer is separately credited to the pinned TrureTuring declaration.",
+    "domains": "The recurrence parameter and each zero-based start range over Nat. The letters are binary, factors are finite contiguous lists, and the target uses positive factor lengths.",
+    "nonvacuity": "The factor at start zero exists at both lengths for every n. Its multiplicity pair is in the finite grid, and for n greater than zero the equality relates different lengths.",
+    "preparer": "site-publication-cd3749c4882c59e099aca512f1d4f55ced910f46",
+    "reviewer": "site-review-6EYFMnM8pFBXnixtEmFvfyfAbeBTNhoAE2aGUXQvMk0",
+    "source_sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a",
+    "target_digest": "6f438e383cf04a50ff46892a555070542a946d5e20cd7851bac0a98c158ca1ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John M. Campbell",
+      "James Currie",
+      "Narad Rampersad"
+    ],
+    "locator": "arXiv:2509.16034v1, §3 (Conclusion), first sentence and its unnumbered displayed equality, printed p. 15 and PDF p. 15.",
+    "path": "README.md",
+    "prior_credit": "Campbell, Currie and Rampersad proposed the equality in §3 of their preprint. TrureTuring contributors proved the full equality in Lean in D5.S1.Words.Complexity.reducedAbelianComplexity_odd at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "cd3749c4882c59e099aca512f1d4f55ced910f46",
+    "sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a"
+  },
+  "source_digest": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a",
+  "sources": {
+    "README.md": {
+      "sha256": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The letter at a zero-based index is the parity of its binary digits. -/\ndef ThueMorseOddRecurrence.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity\n\n/-- The contiguous factor of the specified length at a natural start. -/\ndef ThueMorseOddRecurrence.factor (length start : Nat) : List Bool :=\n  (List.range length).map (fun i => ThueMorseOddRecurrence.letter (start + i))\n\n/-- Replace each maximal run of equal letters by one letter. -/\ndef ThueMorseOddRecurrence.reduce (word : List Bool) : List Bool :=\n  word.destutter (fun a b => a ≠ b)\n\n/-- The counts of zero and one in the reduced factor, in that order. -/\ndef ThueMorseOddRecurrence.reducedParikh (length start : Nat) : Nat × Nat :=\n  let reduced := ThueMorseOddRecurrence.reduce (ThueMorseOddRecurrence.factor length start)\n  (reduced.count false, reduced.count true)\n\n/-- Each coordinate is at most the factor length. The start ranges over all naturals. -/\nnoncomputable def ThueMorseOddRecurrence.parikhClasses (length : Nat) : Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun counts => ∃ start, ThueMorseOddRecurrence.reducedParikh length start = counts\n\nnoncomputable def ThueMorseOddRecurrence.complexity (length : Nat) : Nat :=\n  (ThueMorseOddRecurrence.parikhClasses length).card\n\n/-- Campbell, Currie and Rampersad, arXiv:2509.16034v1, p. 15, opening equality of §3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    ThueMorseOddRecurrence.complexity (2 * n + 1) = ThueMorseOddRecurrence.complexity (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "6f438e383cf04a50ff46892a555070542a946d5e20cd7851bac0a98c158ca1ed"
+  },
+  "target_id": "proposition"
+}
