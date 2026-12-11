@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean index zero corresponds to the initial paper position j = 1. The binary expansion of j minus one then has zero ones and the letter is false.",
+      "clause": "thue-morse-word",
+      "conclusion": "Lean letter i yields exactly the paper letter at position i + 1, with false and true representing the digits zero and one.",
+      "definitions": "In the paper the letter is the number of ones in the base-two expansion of j minus one, taken modulo two. Lean starts with false and takes the XOR of each bit with the previous parity.",
+      "dependencies": "The letter implementation uses Mathlib Nat.binaryRec and Boolean inequality to accumulate binary digit parity from a false initial value.",
+      "hypotheses": "The infinite word is fixed and binary. The recurrence places no additional hypothesis on the input index or on the Thue–Morse word.",
+      "nonvacuity": "Positions zero and one are defined and give false and true, in agreement with the initial two letters shown in equation (5).",
+      "quantifiers": "The letter is defined for every natural index i. Paper index j = i + 1 gives a bijection from the natural indices to the positive indices in equation (5).",
+      "scope_and_credit": "The word is the standard Thue–Morse word in §1, equation (5), of the Campbell, Currie and Rampersad preprint. Zero-based indexing is the formal presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start zero is included and length one reads exactly the starting letter. The recurrence only calls the factor construction at positive lengths.",
+      "clause": "contiguous-factors",
+      "conclusion": "The factor list contains exactly the letters of the corresponding contiguous factor, in left-to-right order, for each start at the specified length.",
+      "definitions": "The map over List.range m gives exactly m consecutive letters beginning at the chosen start. Shifting all start indices by one transfers this to the paper word.",
+      "dependencies": "The factor list uses List.range, natural addition and the letter function. The class-set existential places no upper bound on the starting position.",
+      "hypotheses": "The manuscript defines factors at positive lengths. Both arguments of the recurrence are positive for every n in Nat.",
+      "nonvacuity": "Start zero always supplies a factor at each length used in the recurrence because the word is defined at every natural index.",
+      "quantifiers": "Every natural start occurs under the existential in parikhClasses. At a fixed length m the offsets run from zero through m minus one.",
+      "scope_and_credit": "The factors are the length-m factors of the infinite word in §1 of the preprint. Distinct occurrences of the same class contribute a single class to its cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton and a nonempty constant word reduce to one letter of the original value. The auxiliary Lean function also has an empty-list case.",
+      "clause": "run-reduction",
+      "conclusion": "The reduced word retains exactly one letter from each maximal run in the same order as the runs of the original factor.",
+      "definitions": "At the boundary between different letters, List.destutter with inequality retains the new letter. Repeated copies within a constant run contribute a single letter.",
+      "dependencies": "Lean uses Mathlib List.destutter with the decidable inequality relation on Bool, directly on each factor list.",
+      "hypotheses": "The paper defines reduction on nonempty finite words. Every factor relevant to either argument of the recurrence is nonempty.",
+      "nonvacuity": "At length one the factors at natural starts zero and one are already reduced and supply a reduced word for each letter value.",
+      "quantifiers": "The reduction applies to each contiguous factor and acts on every maximal constant run within that factor.",
+      "scope_and_credit": "The run operation follows §1, p. 2 of the preprint. The equivalence relation used for counting is then rearrangement of the resulting word, as specified in equation (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both counts are between zero and the factor length inclusive, since reduction never increases length. The grid covers the endpoints and the existential removes unrealized vectors.",
+      "clause": "reduced-abelian-classes",
+      "conclusion": "Each equivalence class determines one realized vector and each realized vector determines one class. Finset.card therefore gives exactly the class count in equation (4).",
+      "definitions": "The vector records the number of zeros and the number of ones after run reduction. Equal vectors give equal reduced lengths and the same multiset of letters, which is equivalent to rearrangement for a binary alphabet.",
+      "dependencies": "The finite set uses the product of Finset.range (length + 1) with itself, filtered by existence of a start. This gives finite counting with all starts represented.",
+      "hypotheses": "Both factors in an equivalence comparison have the same original length and occur in the fixed Thue–Morse word. The factors may have any natural starting positions.",
+      "nonvacuity": "For each positive length, start zero realizes a vector within the grid. For length one the vectors (1, 0) and (0, 1) both occur.",
+      "quantifiers": "For each fixed positive length, every natural start has a vector. A vector enters the finite set exactly when some start realizes it.",
+      "scope_and_credit": "Equation (4) supplies reduced abelian equivalence and the cardinality to count. The two-coordinate representation is a formalization of that relation for the binary alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the two lengths are one and the equation reads complexity 1 = complexity 1. For n greater than zero the right length is smaller.",
+      "clause": "odd-recurrence",
+      "conclusion": "The equality compares the count at length 2 * n + 1 on the left with the count at length n + 1 on the right, in the order printed in §3.",
+      "definitions": "Both occurrences of complexity refer to the same all-start reduced abelian class count on the Thue–Morse word from equations (4) and (5).",
+      "dependencies": "The frozen proposition is built from its local definitions and Mathlib. The pinned TrureTuring recurrence is available for the separate proof of this proposition.",
+      "hypotheses": "The only domain condition is that n is a natural number. The fixed word and its run-reduced letter-count equivalence are given by the preceding definitions.",
+      "nonvacuity": "The quantification covers every natural and both lengths have actual factors at start zero for each n. The claim relates distinct lengths whenever n is positive.",
+      "quantifiers": "The preprint explicitly says for nonnegative integers n. Lean quantifies over every n : Nat, so zero and all positive integers are included.",
+      "scope_and_credit": "Campbell, Currie and Rampersad present this unnumbered odd equality tentatively in §3 of arXiv:2509.16034v1. TrureTuring contributors supply the later Lean proof. The full recursion and the following even-index and automaticity questions have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16de8a5adbbcec01c56454e33c6cd43903e213625b137b4e76901a5cdb2966a4",
+  "repository": "lean4human/L4H-20261210-123802-E240-ThueMorseReducedAbelianOddRecurrence",
+  "reviewer_operation": "site-review-6EYFMnM8pFBXnixtEmFvfyfAbeBTNhoAE2aGUXQvMk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening unnumbered equality of §3 at arXiv:2509.16034v1 p. 15 and the specified nonnegative parameter give the complete conjecture. Section 1 supplies the word, factor counts and reduced abelian equivalence. All these clauses have exact README and Lean anchors. Other questions in §3 ask for separate results.",
+  "source_digest": "fd334b105192b52692c427a0759cb744d25e327a6d8886504f2b472204ab3d4a",
+  "target_id": "proposition"
+}
